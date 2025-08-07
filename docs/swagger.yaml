@@ -1,0 +1,155 @@
+basePath: /
+definitions:
+  api.CurrencyRequest:
+    properties:
+      coin:
+        description: e.g., "bitcoin", "ethereum"
+        type: string
+    type: object
+  api.PriceRequest:
+    properties:
+      coin:
+        type: string
+      timestamp:
+        type: integer
+    type: object
+  api.PriceResponse:
+    properties:
+      coin:
+        type: string
+      price_usd:
+        type: string
+      timestamp:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a microservice to collect, store, and display cryptocurrency
+    values.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Crypto Tracker API
+  version: "1.0"
+paths:
+  /currency/add:
+    post:
+      consumes:
+      - application/json
+      description: Adds a new cryptocurrency to the watchlist and starts tracking
+        its price.
+      parameters:
+      - description: Currency to Add
+        in: body
+        name: currency
+        required: true
+        schema:
+          $ref: '#/definitions/api.CurrencyRequest'
+      produces:
+      - application/json
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Add a cryptocurrency to the watchlist
+      tags:
+      - currency
+  /currency/price:
+    post:
+      consumes:
+      - application/json
+      description: Retrieves the price of a watched cryptocurrency from the local
+        database at the closest available timestamp to the one provided.
+      parameters:
+      - description: Price Request Info
+        in: body
+        name: priceRequest
+        required: true
+        schema:
+          $ref: '#/definitions/api.PriceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.PriceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get the price of a cryptocurrency at a specific time
+      tags:
+      - currency
+  /currency/remove:
+    post:
+      consumes:
+      - application/json
+      description: Removes a cryptocurrency from the watchlist and stops tracking
+        its price.
+      parameters:
+      - description: Currency to Remove
+        in: body
+        name: currency
+        required: true
+        schema:
+          $ref: '#/definitions/api.CurrencyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Remove a cryptocurrency from the watchlist
+      tags:
+      - currency
+swagger: "2.0"
